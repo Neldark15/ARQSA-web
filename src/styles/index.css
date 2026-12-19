@@ -165,6 +165,18 @@ body {
 }
 
 @layer components {
+  .hero-shade {
+    background: linear-gradient(to top, #0a0a0a, rgb(0 0 0 / 70%) 12%, transparent 35%, transparent 78%, rgb(0 0 0 / 32%));
+  }
+  @media (min-width: 48rem) {
+    .hero-shade {
+      background:
+        linear-gradient(to top, rgb(0 0 0 / 38%), transparent 38%),
+        linear-gradient(to top right, rgb(0 0 0 / 82%), rgb(0 0 0 / 48%) 36%, transparent 68%),
+        linear-gradient(to bottom, rgb(0 0 0 / 28%), transparent 20%);
+    }
+  }
+
   .action-primary, .action-secondary {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold transition-colors;
     letter-spacing: 0;

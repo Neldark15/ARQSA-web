@@ -1,7 +1,7 @@
 // Variantes WebP generadas por scripts/optimizar-imagenes.mjs junto a cada original:
 // /images/projects/<slug>/01.png → 01-800.webp y 01-1600.webp; /images/team/<nombre>.png → <nombre>-480.webp y -960.webp
 export function webpVariant(src: string, width: number) {
-  return src.replace(/\.(png|jpe?g)$/i, `-${width}.webp`)
+  return src.replace(/(?:\.(?:png|jpe?g)|-\d+\.webp)$/i, `-${width}.webp`)
 }
 
 export function responsiveImage(src: string, widths: number[]) {

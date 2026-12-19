@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import type { Project } from '@/data/projects'
-import { responsiveImage, PROJECT_WIDTHS } from '@/lib/images'
+import ProjectImage from '@/components/ui/ProjectImage'
 import { containDialogTab } from '@/lib/dialog'
 
 interface Props {
@@ -46,17 +46,17 @@ export default function ProjectViewer({ projects, initialIndex, onClose }: Props
       <div className="p-4 sm:p-6">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div className="min-w-0" aria-live="polite">
-            <p className="mb-1 text-xs text-brand-sage-light">{project.categoryLabel} · {currentIndex + 1} / {projects.length}</p>
+            <p className="mb-1 text-sm text-brand-sage-light">{project.categoryLabel}{project.imageLabel && ` · ${project.imageLabel}`} · {currentIndex + 1} / {projects.length}</p>
             <h2 id="project-viewer-title" className="font-display text-xl sm:text-2xl break-words">{project.title}</h2>
           </div>
           <button autoFocus onClick={onClose} aria-label="Cerrar visor" title="Cerrar visor" className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20"><X size={22} /></button>
         </div>
-        <img
+        <ProjectImage
           key={project.slug}
-          {...responsiveImage(project.heroImage, PROJECT_WIDTHS)}
+          project={project}
           sizes="(min-width: 1024px) 976px, 100vw"
-          alt={project.title}
-          className="h-[48dvh] w-full object-contain bg-black"
+          className="block max-h-[57dvh] w-full object-contain"
+          style={{ aspectRatio: project.imageRatio ?? 16 / 9 }}
         />
         <p className="mt-4 text-sm leading-relaxed text-brand-sage-light">{project.description}</p>
         <div className="mt-5 grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3">

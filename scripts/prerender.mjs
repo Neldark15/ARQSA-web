@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { render, projects, services } from '../dist-ssr/entry-server.js'
+import { render, projects, services, webpVariant } from '../dist-ssr/entry-server.js'
 
 const SITE = 'https://www.grupoarqsa.com'
 const template = fs.readFileSync('dist/index.html', 'utf8')
@@ -36,7 +36,7 @@ ${routes.map((route) => {
   const images = route === '/' ? projects : project ? [project] : []
   return `  <url>
     <loc>${SITE}${route}</loc>
-${images.map((item) => `    <image:image><image:loc>${SITE}${item.heroImage.replace(/\.(png|jpe?g)$/i, '-1600.webp')}</image:loc></image:image>`).join('\n')}
+${images.map((item) => `    <image:image><image:loc>${SITE}${webpVariant(item.heroImage, 1600)}</image:loc></image:image>`).join('\n')}
   </url>`
 }).join('\n')}
 </urlset>

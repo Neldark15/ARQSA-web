@@ -8,6 +8,8 @@ export interface Project {
   area?: string
   description: string
   heroImage: string
+  imageRatio?: number
+  imageLabel?: string
   thumbImage: string
   gallery: { src: string; layout: 'full' | 'half'; caption?: string }[]
   services: string[]
@@ -49,6 +51,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'casa-artiga',
+    imageRatio: 4 / 3,
     title: 'Casa Artiga',
     category: 'residencial',
     categoryLabel: 'Residencial',
@@ -65,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'casa-fernandez',
+    imageRatio: 1491 / 1055,
     title: 'Casa Fernández',
     category: 'residencial',
     categoryLabel: 'Residencial',
@@ -113,6 +117,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'residencia-bonilla',
+    imageRatio: 4 / 3,
     title: 'Residencia Bonilla',
     category: 'residencial',
     categoryLabel: 'Residencial',
@@ -129,6 +134,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'residencia-reyes',
+    imageRatio: 4 / 3,
     title: 'Residencia Reyes',
     category: 'residencial',
     categoryLabel: 'Residencial',
@@ -152,10 +158,11 @@ export const projects: Project[] = [
     year: '2024',
     description:
       'Propuesta de diseño para clínica médica en torre corporativa. Un espacio que transmite profesionalismo y confianza, con atención al detalle en cada ambiente.',
-    heroImage: '/images/projects/clinica-1802/01.png',
-    thumbImage: '/images/projects/clinica-1802/01.png',
+    heroImage: '/images/projects/clinica-1802/render-1600.webp',
+    thumbImage: '/images/projects/clinica-1802/render-800.webp',
+    imageLabel: 'Render de diseño',
     gallery: [
-      { src: '/images/projects/clinica-1802/01.png', layout: 'full' },
+      { src: '/images/projects/clinica-1802/01.jpg', layout: 'full', caption: 'Registro de obra · Clínica 1802 Torre Humana' },
     ],
     services: ['Diseño Arquitectónico', 'Interiorismo'],
   },
@@ -193,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'cafeteria-aeroman',
+    imageRatio: 4 / 3,
     title: 'Cafetería Aeroman',
     category: 'corporativo',
     categoryLabel: 'Corporativo',
@@ -209,6 +217,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fedecredito',
+    imageRatio: 4 / 3,
     title: 'Fedecrédito',
     category: 'corporativo',
     categoryLabel: 'Corporativo',

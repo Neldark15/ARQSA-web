@@ -2,7 +2,8 @@ import { useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { projects } from '@/data/projects'
 import { services } from '@/data/services'
-import { responsiveImage, PROJECT_WIDTHS, webpVariant } from '@/lib/images'
+import { webpVariant } from '@/lib/images'
+import ProjectImage from '@/components/ui/ProjectImage'
 import { projectInquiry } from '@/lib/contact'
 import PageMetadata from '@/components/ui/PageMetadata'
 import NotFoundPage from './NotFoundPage'
@@ -20,10 +21,10 @@ export default function ProjectPage() {
       <div className="mx-auto max-w-7xl">
         <a href="/#projects" className="inline-flex items-center gap-2 text-sm text-brand-sage-light"><ArrowLeft size={18} aria-hidden="true" /> Todos los proyectos</a>
         <header className="py-8 md:py-12">
-          <p className="mb-3 text-sm text-brand-sage-light">{project.categoryLabel}</p>
+          <p className="mb-3 text-sm text-brand-sage-light">{project.categoryLabel}{project.imageLabel && ` · ${project.imageLabel}`}</p>
           <h1 className="max-w-4xl font-display text-3xl md:text-5xl leading-tight text-balance">{project.title}</h1>
         </header>
-        <img {...responsiveImage(project.heroImage, PROJECT_WIDTHS)} sizes="(min-width: 1280px) 1280px, 100vw" alt={project.title} className="max-h-[80svh] w-full object-contain bg-white/5" fetchPriority="high" />
+        <ProjectImage project={project} sizes="(min-width: 1280px) 1280px, 100vw" className="block max-h-[80svh] w-full object-contain" style={{ aspectRatio: project.imageRatio ?? 16 / 9 }} fetchPriority="high" />
         <section className="grid gap-10 py-12 md:grid-cols-[2fr_1fr]">
           <div>
             <h2 className="mb-4 text-xl font-semibold">El proyecto</h2>
@@ -42,7 +43,7 @@ export default function ProjectPage() {
         </section>
         {gallery.length > 0 && <section aria-label="Galería del proyecto" className="grid gap-6 md:grid-cols-2">
           {gallery.map((image) => <figure key={image.src} className={image.layout === 'full' ? 'md:col-span-2' : ''}>
-            <img src={image.src} alt={image.caption || project.title} loading="lazy" className="w-full h-auto" />
+            <img src={image.src} alt={image.caption || project.title} loading="lazy" className="max-h-[72svh] max-w-full object-contain" />
             {image.caption && <figcaption className="mt-2 text-sm text-brand-sage-light">{image.caption}</figcaption>}
           </figure>)}
         </section>}
@@ -50,7 +51,7 @@ export default function ProjectPage() {
           <h2 className="mb-6 text-2xl font-semibold">Más proyectos {project.category === 'residencial' ? 'residenciales' : project.category === 'comercial' ? 'comerciales' : 'corporativos'}</h2>
           <div className="grid gap-6 sm:grid-cols-3">
             {related.map((item) => <a key={item.slug} href={`/proyectos/${item.slug}`} className="group">
-              <img {...responsiveImage(item.heroImage, PROJECT_WIDTHS)} sizes="(min-width: 640px) 33vw, 100vw" alt={item.title} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+              <ProjectImage project={item} sizes="(min-width: 640px) 33vw, 100vw" loading="lazy" className="w-full rounded-lg" />
               <h3 className="mt-3 font-semibold group-hover:underline">{item.title}</h3>
             </a>)}
           </div>
