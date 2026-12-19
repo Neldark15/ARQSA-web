@@ -171,8 +171,8 @@ body {
   @media (min-width: 48rem) {
     .hero-shade {
       background:
-        linear-gradient(to top, rgb(0 0 0 / 38%), transparent 38%),
-        linear-gradient(to top right, rgb(0 0 0 / 82%), rgb(0 0 0 / 48%) 36%, transparent 68%),
+        linear-gradient(to top, rgb(0 0 0 / 64%), transparent 27%),
+        linear-gradient(to top right, rgb(0 0 0 / 77%), rgb(0 0 0 / 44%) 28%, transparent 58%),
         linear-gradient(to bottom, rgb(0 0 0 / 28%), transparent 20%);
     }
   }

@@ -39,6 +39,19 @@ for (const route of routes) {
   })
 }
 
+test('hero uses a single sunset image sized for the light masks, separate from the portfolio', async () => {
+  const hero = home.split('<section id="hero"')[1].split('</section>')[0]
+  const src = '/images/casa-peraza-atardecer.webp'
+  assert.equal((hero.match(/<img /g) || []).length, 1)
+  assert.ok(hero.includes(`src="${src}"`))
+  assert.match(hero, /fetchpriority="high"/i)
+  assert.match(hero, /href="\/proyectos\/casa-peraza"/)
+  const { width, height } = await sharp(path.join('dist', src)).metadata()
+  assert.deepEqual([width, height], [1672, 941])
+  assert.ok(!pageAt('/proyectos/casa-peraza').includes(src))
+  assert.ok(pageAt('/proyectos/casa-peraza').includes('/images/projects/casa-peraza/01-1600.webp'))
+})
+
 test('portfolio frames show the full image in each available size', async () => {
   const grid = home.split('<section id="projects"')[1].split('</section>')[0]
   const images = [...grid.matchAll(/<img [^>]*>/g)].map(([tag]) => tag)
