@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
 import { services } from '@/data/services'
 import { projects } from '@/data/projects'
 import { whatsappLink } from '@/lib/contact'
-import { responsiveImage, PROJECT_WIDTHS } from '@/lib/images'
+import ProjectImage from '@/components/ui/ProjectImage'
 import PageMetadata from '@/components/ui/PageMetadata'
 import NotFoundPage from './NotFoundPage'
 
@@ -34,7 +34,7 @@ export default function ServicePage() {
     {related.length > 0 && <section className="pt-12">
       <h2 className="mb-6 text-2xl font-semibold">Proyectos relacionados</h2>
       <div className="grid gap-6 sm:grid-cols-3">{related.map((item) => <a key={item.slug} href={`/proyectos/${item.slug}`} className="group">
-        <img {...responsiveImage(item.heroImage, PROJECT_WIDTHS)} sizes="(min-width: 640px) 33vw, 100vw" alt={item.title} className="aspect-[4/3] w-full rounded-lg object-cover" loading="lazy" />
+        <ProjectImage project={item} sizes="(min-width: 640px) 33vw, 100vw" className="w-full rounded-lg" loading="lazy" />
         <h3 className="mt-3 font-semibold group-hover:underline">{item.title}</h3>
       </a>)}</div>
     </section>}

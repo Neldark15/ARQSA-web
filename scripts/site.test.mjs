@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
-import { projects, services } from '../dist-ssr/entry-server.js'
+import sharp from 'sharp'
+import { projects, services, webpVariant } from '../dist-ssr/entry-server.js'
 
 const site = 'https://www.grupoarqsa.com'
 const routes = ['/', ...projects.map((p) => `/proyectos/${p.slug}`), ...services.map((s) => `/servicios/${s.slug}`)]
@@ -37,6 +38,44 @@ for (const route of routes) {
     }
   })
 }
+
+test('portfolio frames show the full image in each available size', async () => {
+  const grid = home.split('<section id="projects"')[1].split('</section>')[0]
+  const images = [...grid.matchAll(/<img [^>]*>/g)].map(([tag]) => tag)
+  assert.equal(images.length, projects.length)
+  for (const [index, project] of projects.entries()) {
+    const image = images[index]
+    assert.match(image, /object-contain/)
+    for (const size of [800, 1600]) {
+      const url = webpVariant(project.heroImage, size)
+      assert.ok(image.includes(url), `Missing variant: ${url}`)
+      const { width, height } = await sharp(path.join('dist', url)).metadata()
+      assert.ok(Math.abs(width / height - (project.imageRatio ?? 16 / 9)) < 0.003, url)
+    }
+  }
+})
+
+test('every project image has a unique local display filter on each page', () => {
+  for (const route of routes) {
+    const html = pageAt(route)
+    const ids = [...html.matchAll(/<filter id="([^"]+)"/g)].map(([, id]) => id)
+    const images = [...html.matchAll(/<img [^>]*src="\/images\/projects\/[^"]+\.webp"[^>]*>/g)]
+    assert.equal(new Set(ids).size, images.length, route)
+    for (const [image] of images) {
+      const ref = image.match(/filter:url\(#([^)]+)\)/)?.[1]
+      assert.ok(ids.includes(ref), `Missing filter on ${route}: ${image}`)
+    }
+  }
+})
+
+test('clinic design and work record have distinct URLs and captions', () => {
+  const clinic = pageAt('/proyectos/clinica-1802')
+  const render = '/images/projects/clinica-1802/render-1600.webp'
+  assert.ok(clinic.includes(render) && home.includes(render))
+  assert.match(clinic, /Render de diseño/)
+  assert.match(clinic, /01\.jpg[^]*Registro de obra/)
+  assert.ok(fs.readFileSync('dist/sitemap.xml', 'utf8').includes(render))
+})
 
 test('sitemap includes all public routes and no administration', () => {
   const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8')

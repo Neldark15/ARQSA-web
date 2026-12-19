@@ -23,9 +23,16 @@ async function webp(src, dest, width, quality = 78) {
 console.log('Proyectos')
 for (const slug of fs.readdirSync(out('images/projects'))) {
   const dir = out(`images/projects/${slug}`)
-  const original = fs.readdirSync(dir).find((f) => /^01\.(png|jpe?g)$/i.test(f))
-  if (!original) continue
-  for (const w of [800, 1600]) await webp(path.join(dir, original), path.join(dir, `01-${w}.webp`), w)
+  const originals = fs.readdirSync(dir).filter((f) => /^01\.(png|jpe?g)$/i.test(f))
+  const names = new Set()
+  for (const original of originals) {
+    // La fotografía 01.jpg de la clínica conserva sus URL anteriores.
+    const render = slug === 'clinica-1802' && original === '01.png'
+    const name = render ? 'render' : '01'
+    if (names.has(name)) throw new Error(`Original ambiguo en ${slug}: ${originals.join(', ')}`)
+    names.add(name)
+    for (const w of [800, 1600]) await webp(path.join(dir, original), path.join(dir, `${name}-${w}.webp`), w, render ? 88 : 78)
+  }
 }
 
 // 2. Fotos del equipo

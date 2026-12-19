@@ -37,7 +37,7 @@ export default function About() {
       </div>
 
       {/* Block A - Manifesto */}
-      <div className="relative pt-12 md:pt-14 pb-24 px-6">
+      <div className="relative px-6 pt-10 pb-12 md:pt-14 md:pb-16">
         <div className="max-w-4xl mx-auto text-center">
           <AnimatedText
             text="Creamos espacios que trascienden lo funcional, donde cada línea, cada material y cada decisión de diseño responde a una visión compartida entre nosotros y quienes confían en nuestro trabajo."
@@ -54,7 +54,7 @@ export default function About() {
       </div>
 
       {/* Block B - History */}
-      <div className="relative py-20 px-6">
+      <div className="relative px-6 py-10 md:py-14">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             label="Nosotros"

@@ -7,6 +7,7 @@ import App from './App'
 
 export { projects } from './data/projects'
 export { services } from './data/services'
+export { webpVariant } from './lib/images'
 
 export function render(url: string) {
   return renderToString(
